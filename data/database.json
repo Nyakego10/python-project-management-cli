@@ -1,0 +1,44 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "name": "Arnold",
+            "email": "arnold@example.com"
+        },
+        {
+            "id": 2,
+            "name": "Jamal",
+            "email": "jamal@example.com"
+        }
+    ],
+    "projects": [
+        {
+            "id": 1,
+            "title": "My Portfolio Website",
+            "description": "Build a personal portfolio website",
+            "due_date": "2027-01-30",
+            "user_id": 1
+        }
+    ],
+    "tasks": [
+        {
+            "id": 1,
+            "title": "Create homepage",
+            "status": "Complete",
+            "project_id": 1,
+            "assigned_to": [
+                1
+            ]
+        },
+        {
+            "id": 2,
+            "title": "Build footer",
+            "status": "Pending",
+            "project_id": 1,
+            "assigned_to": [
+                1,
+                2
+            ]
+        }
+    ]
+}
