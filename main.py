@@ -9,12 +9,14 @@ console = Console()
 
 
 def get_next_id(items):
+    """Generate the next available ID."""
     if not items:
         return 1
     return max(item["id"] for item in items) + 1
 
 
 def add_user(args):
+    """Add a new user to the database."""
     data = load_data()
 
     for user in data["users"]:
@@ -36,6 +38,7 @@ def add_user(args):
 
 
 def list_users(args):
+    """Display all registered users."""
     data = load_data()
 
     table = Table(title="Users")
@@ -54,6 +57,7 @@ def list_users(args):
 
 
 def add_project(args):
+    """Create a project for a user."""
     data = load_data()
 
     user = next(
@@ -90,6 +94,7 @@ def add_project(args):
 
 
 def edit_project(args):
+    """Update an existing project."""
     data = load_data()
 
     project = next(
@@ -118,6 +123,7 @@ def edit_project(args):
 
 
 def list_projects(args):
+    """Display projects and their owners."""
     data = load_data()
 
     table = Table(title="Projects")
@@ -148,6 +154,7 @@ def list_projects(args):
 
 
 def add_task(args):
+    """Create a task and assign contributors."""
     data = load_data()
 
     project = next(
@@ -200,6 +207,7 @@ def add_task(args):
 
 
 def list_tasks(args):
+    """Display tasks and their details."""
     data = load_data()
 
     table = Table(title="Tasks")
@@ -235,8 +243,30 @@ def list_tasks(args):
 
     console.print(table)
 
+def edit_task(args):
+    """Update an existing task."""
+    data = load_data()
+
+    task = next(
+        (t for t in data["tasks"] if t["id"] == args.task_id),
+        None
+    )
+
+    if task is None:
+        console.print("Task not found.", style="red")
+        return
+
+    if args.title:
+        task["title"] = args.title
+
+    if args.status:
+        task["status"] = args.status
+
+    save_data(data)
+    console.print("Task updated successfully!", style="green")
 
 def complete_task(args):
+    """Mark a task as complete."""
     data = load_data()
 
     task = next(
@@ -258,6 +288,7 @@ def complete_task(args):
 
 
 def main():
+    """Set up and run the CLI commands."""
     parser = argparse.ArgumentParser(
         description="Python Project Management CLI Tool"
     )
@@ -300,6 +331,11 @@ def main():
     list_task_parser.add_argument("--project")
     list_task_parser.set_defaults(func=list_tasks)
 
+    edit_task_parser = commands.add_parser("edit-task")
+    edit_task_parser.add_argument("--task-id", type=int, required=True)
+    edit_task_parser.add_argument("--title")
+    edit_task_parser.add_argument("--status", choices=["Pending", "Complete"])
+    edit_task_parser.set_defaults(func=edit_task)
     complete_parser = commands.add_parser("complete-task")
     complete_parser.add_argument("--task-id", type=int, required=True)
     complete_parser.set_defaults(func=complete_task)
